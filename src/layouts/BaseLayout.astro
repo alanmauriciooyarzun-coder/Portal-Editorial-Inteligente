@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Portal editorial inteligente para explorar contenidos digitales, autores, categorías y series.' } = Astro.props;
+const pathname = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Inicio' },
+  { href: '/articulos', label: 'Artículos' },
+  { href: '/autores', label: 'Autores' },
+  { href: '/categorias', label: 'Categorías' },
+  { href: '/series', label: 'Series' },
+];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} | Portal Editorial</title>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:bg-white focus:px-4 focus:py-2 focus:shadow">Saltar al contenido</a>
+    <header class="border-b border-line bg-white/90 backdrop-blur sticky top-0 z-40">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <a href="/" class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink text-white font-serif text-lg">P</span>
+          <div>
+            <p class="font-serif text-xl leading-none">Portal Editorial</p>
+            <p class="text-xs text-muted tracking-wide uppercase">Catálogo inteligente</p>
+          </div>
+        </a>
+        <nav aria-label="Principal" class="flex flex-wrap gap-2">
+          {nav.map((item) => {
+            const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+            return (
+              <a href={item.href} class:list={[
+                'px-3 py-2 rounded-md text-sm font-medium transition',
+                active ? 'bg-ink text-white' : 'text-gray-700 hover:bg-gray-100 hover:text-ink'
+              ]}>{item.label}</a>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-line bg-white mt-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid gap-8 md:grid-cols-3 text-sm text-muted">
+        <div>
+          <p class="font-serif text-lg text-ink mb-2">Portal Editorial</p>
+          <p>Un catálogo de contenidos digitales diseñado para explorar relaciones entre autores, temas, series y publicaciones.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-ink mb-2">Explorar</p>
+          <div class="flex flex-col gap-1">
+            <a href="/articulos" class="hover:text-accent">Artículos</a>
+            <a href="/categorias" class="hover:text-accent">Categorías</a>
+            <a href="/etiquetas" class="hover:text-accent">Etiquetas</a>
+          </div>
+        </div>
+        <div>
+          <p class="font-semibold text-ink mb-2">Proyecto</p>
+          <p>Construido con Astro y Tailwind CSS v4. Datos estructurados en JSON simulando una API externa.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

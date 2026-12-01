@@ -1,0 +1,715 @@
+{
+  "autores": [
+    {
+      "id": "a1",
+      "slug": "mariana-vega",
+      "nombre": "Mariana Vega",
+      "rol": "Editora de cultura digital",
+      "bio": "Periodista especializada en narrativas digitales, archivos culturales y nuevas formas de lectura en internet.",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80",
+      "redes": {
+        "twitter": "@marianavega",
+        "web": "https://marianavega.example.com"
+      }
+    },
+    {
+      "id": "a2",
+      "slug": "julian-ortega",
+      "nombre": "Julián Ortega",
+      "rol": "Analista de tecnología",
+      "bio": "Investiga el impacto social de la inteligencia artificial, la privacidad y las infraestructuras digitales.",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
+      "redes": {
+        "twitter": "@julianortega",
+        "web": "https://julianortega.example.com"
+      }
+    },
+    {
+      "id": "a3",
+      "slug": "lucia-ferrer",
+      "nombre": "Lucía Ferrer",
+      "rol": "Crítica literaria",
+      "bio": "Escribe sobre literatura contemporánea, edición independiente y comunidades lectoras.",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=300&q=80",
+      "redes": {
+        "twitter": "@luciaferrer",
+        "web": "https://luciaferrer.example.com"
+      }
+    },
+    {
+      "id": "a4",
+      "slug": "tomas-rivera",
+      "nombre": "Tomás Rivera",
+      "rol": "Periodista de ciencia",
+      "bio": "Cubre ciencia abierta, clima y visualización de datos con enfoque en acceso público al conocimiento.",
+      "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80",
+      "redes": {
+        "twitter": "@tomasrivera",
+        "web": "https://tomasrivera.example.com"
+      }
+    },
+    {
+      "id": "a5",
+      "slug": "elena-morales",
+      "nombre": "Elena Morales",
+      "rol": "Diseñadora editorial",
+      "bio": "Explora la intersección entre diseño, tipografía y experiencia de lectura en medios digitales.",
+      "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80",
+      "redes": {
+        "twitter": "@elenamorales",
+        "web": "https://elenamorales.example.com"
+      }
+    }
+  ],
+  "categorias": [
+    {
+      "id": "c1",
+      "slug": "tecnologia",
+      "nombre": "Tecnología",
+      "descripcion": "Tendencias, herramientas y debates sobre el ecosistema digital.",
+      "color": "#2563eb"
+    },
+    {
+      "id": "c2",
+      "slug": "cultura",
+      "nombre": "Cultura",
+      "descripcion": "Arte, libros, archivos y prácticas culturales contemporáneas.",
+      "color": "#9333ea"
+    },
+    {
+      "id": "c3",
+      "slug": "ciencia",
+      "nombre": "Ciencia",
+      "descripcion": "Divulgación, investigación y conocimiento abierto.",
+      "color": "#059669"
+    },
+    {
+      "id": "c4",
+      "slug": "diseno",
+      "nombre": "Diseño",
+      "descripcion": "Diseño editorial, visual y de experiencias de lectura.",
+      "color": "#ea580c"
+    },
+    {
+      "id": "c5",
+      "slug": "sociedad",
+      "nombre": "Sociedad",
+      "descripcion": "Impacto social, educación y ciudadanía digital.",
+      "color": "#dc2626"
+    }
+  ],
+  "etiquetas": [
+    {
+      "id": "t1",
+      "slug": "inteligencia-artificial",
+      "nombre": "Inteligencia artificial"
+    },
+    {
+      "id": "t2",
+      "slug": "lectura-digital",
+      "nombre": "Lectura digital"
+    },
+    {
+      "id": "t3",
+      "slug": "acceso-abierto",
+      "nombre": "Acceso abierto"
+    },
+    {
+      "id": "t4",
+      "slug": "periodismo",
+      "nombre": "Periodismo"
+    },
+    {
+      "id": "t5",
+      "slug": "archivos",
+      "nombre": "Archivos"
+    },
+    {
+      "id": "t6",
+      "slug": "ux",
+      "nombre": "UX"
+    },
+    {
+      "id": "t7",
+      "slug": "privacidad",
+      "nombre": "Privacidad"
+    },
+    {
+      "id": "t8",
+      "slug": "datos",
+      "nombre": "Datos"
+    },
+    {
+      "id": "t9",
+      "slug": "tipografia",
+      "nombre": "Tipografía"
+    },
+    {
+      "id": "t10",
+      "slug": "educacion",
+      "nombre": "Educación"
+    },
+    {
+      "id": "t11",
+      "slug": "comunidades",
+      "nombre": "Comunidades"
+    },
+    {
+      "id": "t12",
+      "slug": "clima",
+      "nombre": "Clima"
+    }
+  ],
+  "series": [
+    {
+      "id": "s1",
+      "slug": "futuro-de-la-lectura",
+      "nombre": "Futuro de la lectura",
+      "descripcion": "Una serie sobre cómo cambian los hábitos de lectura en la era digital.",
+      "imagen": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "id": "s2",
+      "slug": "ia-y-sociedad",
+      "nombre": "IA y sociedad",
+      "descripcion": "Reportajes y análisis sobre el impacto real de la inteligencia artificial en la vida cotidiana.",
+      "imagen": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "id": "s3",
+      "slug": "conocimiento-abierto",
+      "nombre": "Conocimiento abierto",
+      "descripcion": "Iniciativas, herramientas y debates alrededor de la ciencia y la cultura abierta.",
+      "imagen": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1200&q=80"
+    }
+  ],
+  "estadosPublicacion": [
+    {
+      "id": "publicado",
+      "nombre": "Publicado"
+    },
+    {
+      "id": "borrador",
+      "nombre": "Borrador"
+    },
+    {
+      "id": "revision",
+      "nombre": "En revisión"
+    },
+    {
+      "id": "programado",
+      "nombre": "Programado"
+    }
+  ],
+  "articulos": [
+    {
+      "id": "art-1",
+      "slug": "ia-en-redacciones-periodisticas",
+      "titulo": "Cómo la IA está transformando las redacciones periodísticas",
+      "extracto": "Las herramientas de inteligencia artificial están cambiando la forma en que se investiga, redacta y distribuye la información.",
+      "contenido": "La inteligencia artificial ha dejado de ser una promesa lejana para convertirse en una herramienta cotidiana en muchas redacciones. Desde la transcripción automática de entrevistas hasta la detección de patrones en grandes volúmenes de datos, los equipos editoriales encuentran nuevos apoyos para acelerar tareas repetitivas.\n\nSin embargo, la adopción no está exenta de tensiones. Los periodistas deben equilibrar la eficiencia con la verificación rigurosa, la transparencia y el criterio editorial. La IA puede sugerir titulares, resumir documentos o identificar tendencias, pero no reemplaza la responsabilidad humana de contextualizar y contrastar.\n\nEl desafío para los medios no es solo técnico: también es cultural. Integrar estas herramientas exige formación, protocolos claros y una conversación honesta sobre sus límites. Las redacciones que mejor aprovechan la IA son aquellas que la entienden como un asistente, no como un sustituto del juicio periodístico.",
+      "imagen": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-11-20",
+      "tiempoLectura": 8,
+      "autorId": "a2",
+      "categoriaId": "c1",
+      "etiquetas": [
+        "t1",
+        "t4"
+      ],
+      "serieId": "s2",
+      "estado": "publicado",
+      "relacionados": [
+        "art-2",
+        "art-7",
+        "art-12",
+        "art-14"
+      ],
+      "destacado": true
+    },
+    {
+      "id": "art-2",
+      "slug": "etica-algoritmica-en-medios-digitales",
+      "titulo": "Ética algorítmica en medios digitales",
+      "extracto": "La automatización editorial plantea preguntas urgentes sobre transparencia, sesgos y responsabilidad.",
+      "contenido": "A medida que los algoritmos intervienen en la selección y distribución de contenidos, los medios digitales enfrentan decisiones éticas complejas. ¿Quién responde cuando un sistema automatizado amplifica desinformación? ¿Cómo se auditan los criterios con los que una IA prioriza noticias?\n\nLa ética algorítmica no se resuelve con una declaración de principios. Requiere mecanismos concretos: documentación de modelos, revisión humana, métricas de impacto y canales de rendición de cuentas. También implica reconocer que los datos con los que se entrenan los sistemas pueden reproducir desigualdades existentes.\n\nPara los lectores, la transparencia es clave. Saber cuándo un contenido fue asistido por IA, cómo se personaliza una recomendación o qué fuentes alimentan un resumen permite construir confianza. La innovación editorial será sostenible solo si se acompaña de responsabilidad.",
+      "imagen": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-11-12",
+      "tiempoLectura": 7,
+      "autorId": "a2",
+      "categoriaId": "c1",
+      "etiquetas": [
+        "t1",
+        "t7",
+        "t4"
+      ],
+      "serieId": "s2",
+      "estado": "publicado",
+      "relacionados": [
+        "art-1",
+        "art-7",
+        "art-11",
+        "art-20"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-3",
+      "slug": "bibliotecas-digitales-y-memoria-colectiva",
+      "titulo": "Bibliotecas digitales y memoria colectiva",
+      "extracto": "La digitalización de archivos redefine el acceso al patrimonio cultural y los desafíos de preservación.",
+      "contenido": "Las bibliotecas digitales han ampliado de forma radical el acceso a documentos, fotografías, mapas y publicaciones históricas. Lo que antes requería desplazamientos y permisos especiales ahora puede consultarse desde cualquier lugar con conexión a internet.\n\nPero digitalizar no es simplemente escanear. Preservar memoria colectiva implica describir adecuadamente los materiales, garantizar su contexto, mantener formatos accesibles a largo plazo y considerar derechos de autor. También supone atender las brechas digitales que excluyen a quienes no tienen conectividad o habilidades tecnológicas.\n\nEl valor de estos archivos reside en su capacidad de ser encontrados, interpretados y reutilizados. Cuando una biblioteca digital diseña bien sus metadatos y experiencias de búsqueda, no solo conserva el pasado: lo vuelve parte activa del presente.",
+      "imagen": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-10-28",
+      "tiempoLectura": 6,
+      "autorId": "a1",
+      "categoriaId": "c2",
+      "etiquetas": [
+        "t5",
+        "t2",
+        "t3"
+      ],
+      "serieId": "s3",
+      "estado": "publicado",
+      "relacionados": [
+        "art-8",
+        "art-15",
+        "art-19"
+      ],
+      "destacado": true
+    },
+    {
+      "id": "art-4",
+      "slug": "diseno-tipografico-para-lectura-prolongada",
+      "titulo": "Diseño tipográfico para lectura prolongada en pantalla",
+      "extracto": "La tipografía adecuada puede mejorar la comprensión, el ritmo y la comodidad en artículos extensos.",
+      "contenido": "Leer en pantalla durante largos periodos exige decisiones tipográficas cuidadosas. El tamaño de fuente, la altura de línea, el contraste y la longitud de columna influyen directamente en la fatiga del lector. Un buen diseño no se nota: simplemente permite que el contenido fluya.\n\nEn el contexto editorial digital, la tipografía también cumple una función expresiva. Las familias serif pueden aportar autoridad y calma, mientras que las sans serif transmiten claridad y modernidad. Lo importante es que la elección responda al tono del contenido y a las condiciones de lectura del dispositivo.\n\nDiseñar para lectura prolongada significa pensar más allá de la estética. Implica probar en distintos tamaños de pantalla, respetar preferencias de accesibilidad y construir jerarquías visuales que guíen sin distraer.",
+      "imagen": "https://images.unsplash.com/photo-1505682634904-d7c8d95cdc50?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-10-15",
+      "tiempoLectura": 5,
+      "autorId": "a5",
+      "categoriaId": "c4",
+      "etiquetas": [
+        "t9",
+        "t6",
+        "t2"
+      ],
+      "serieId": "s1",
+      "estado": "publicado",
+      "relacionados": [
+        "art-6",
+        "art-10",
+        "art-18"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-5",
+      "slug": "ciencia-abierta-datos-ciudadanos",
+      "titulo": "Ciencia abierta: cuando los datos ciudadanos impulsan la investigación",
+      "extracto": "Los proyectos de ciencia participativa están acercando la producción de conocimiento a las comunidades.",
+      "contenido": "La ciencia abierta promueve que los resultados, métodos y datos de investigación estén disponibles para todos. En este ecosistema, la participación ciudadana ha ganado un papel relevante: personas sin formación académica formal contribuyen a recolectar observaciones, clasificar imágenes o monitorear variables ambientales.\n\nEstos proyectos no solo amplían la capacidad de investigación; también fortalecen la confianza pública en la ciencia. Cuando las comunidades participan, comprenden mejor los procesos y pueden usar la evidencia para tomar decisiones locales.\n\nEl reto está en garantizar calidad, ética y reconocimiento. Los datos ciudadanos deben ser validados con metodologías claras, y quienes participan merecen transparencia sobre cómo se utiliza su aporte. La ciencia abierta funciona mejor cuando combina rigor y colaboración.",
+      "imagen": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-11-05",
+      "tiempoLectura": 7,
+      "autorId": "a4",
+      "categoriaId": "c3",
+      "etiquetas": [
+        "t3",
+        "t8",
+        "t11"
+      ],
+      "serieId": "s3",
+      "estado": "publicado",
+      "relacionados": [
+        "art-9",
+        "art-13",
+        "art-19"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-6",
+      "slug": "experiencias-de-lectura-inmersiva",
+      "titulo": "Experiencias de lectura inmersiva: entre el texto y la interacción",
+      "extracto": "Los formatos interactivos abren nuevas posibilidades narrativas, pero exigen cuidar la claridad y el propósito.",
+      "contenido": "Las narrativas digitales permiten combinar texto, audio, visualizaciones y desplazamiento interactivo. Cuando se usan bien, estos recursos enriquecen la comprensión y crean experiencias memorables. Cuando se usan sin criterio, pueden distraer del contenido principal.\n\nEl diseño de lectura inmersiva debe partir de una pregunta simple: ¿qué aporta la interacción a la historia? Si un gráfico animado clarifica una tendencia o un audio contextualiza un testimonio, la interacción tiene sentido. Si solo añade ruido visual, conviene simplificar.\n\nLos equipos editoriales más efectivos trabajan de forma interdisciplinaria. Escritores, diseñadores y desarrolladores definen juntos el ritmo de lectura, los puntos de pausa y los elementos interactivos. El objetivo no es deslumbrar, sino hacer que la historia se entienda mejor.",
+      "imagen": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-09-30",
+      "tiempoLectura": 6,
+      "autorId": "a5",
+      "categoriaId": "c4",
+      "etiquetas": [
+        "t2",
+        "t6",
+        "t9"
+      ],
+      "serieId": "s1",
+      "estado": "publicado",
+      "relacionados": [
+        "art-4",
+        "art-10",
+        "art-17"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-7",
+      "slug": "privacidad-y-personalizacion-editorial",
+      "titulo": "Privacidad y personalización editorial: el equilibrio difícil",
+      "extracto": "Personalizar contenidos mejora la relevancia, pero también puede comprometer la privacidad de los usuarios.",
+      "contenido": "La personalización editorial promete mostrar a cada lector contenidos más relevantes. Sin embargo, detrás de esa promesa suele haber una recolección intensiva de datos de comportamiento. El equilibrio entre utilidad y privacidad se ha vuelto una de las tensiones centrales del medio digital.\n\nLos portales editoriales pueden adoptar enfoques menos invasivos: personalización basada en contexto, controles claros para el usuario y limitación del almacenamiento de datos. La transparencia en las políticas de uso no es solo un requisito legal; es una condición de confianza.\n\nA largo plazo, los medios que respetan la privacidad pueden diferenciarse. La relación con la audiencia no debería depender de la vigilancia, sino del valor editorial y la experiencia de lectura.",
+      "imagen": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-11-18",
+      "tiempoLectura": 8,
+      "autorId": "a2",
+      "categoriaId": "c1",
+      "etiquetas": [
+        "t7",
+        "t8",
+        "t1"
+      ],
+      "serieId": "s2",
+      "estado": "publicado",
+      "relacionados": [
+        "art-1",
+        "art-2",
+        "art-11",
+        "art-20"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-8",
+      "slug": "archivos-comunitarios-en-internet",
+      "titulo": "Archivos comunitarios en internet: preservar desde los márgenes",
+      "extracto": "Iniciativas locales están usando herramientas digitales para documentar memorias que suelen quedar fuera del archivo oficial.",
+      "contenido": "Los archivos comunitarios nacen de la necesidad de preservar historias que no siempre caben en las instituciones tradicionales. Vecinos, colectivos y organizaciones locales documentan fiestas, luchas sociales, oficios y territorios mediante fotografías, entrevistas y documentos digitales.\n\nInternet ha facilitado estas iniciativas, pero también las expone a riesgos: pérdida de archivos, dependencia de plataformas y problemas de sostenibilidad. Por eso, muchas comunidades combinan repositorios digitales con prácticas de cuidado y gobernanza compartida.\n\nEstos archivos no solo guardan información; construyen identidad. Su valor editorial está en mostrar que la memoria no es neutra ni única, y que la tecnología puede servir para multiplicar voces cuando se diseña con cuidado.",
+      "imagen": "https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-10-02",
+      "tiempoLectura": 6,
+      "autorId": "a1",
+      "categoriaId": "c2",
+      "etiquetas": [
+        "t5",
+        "t11",
+        "t3"
+      ],
+      "serieId": "s3",
+      "estado": "publicado",
+      "relacionados": [
+        "art-3",
+        "art-15",
+        "art-16"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-9",
+      "slug": "visualizacion-de-datos-climaticos",
+      "titulo": "Visualizar datos climáticos para entender lo urgente",
+      "extracto": "Las visualizaciones bien diseñadas ayudan a traducir la complejidad científica en decisiones comprensibles.",
+      "contenido": "Los datos climáticos son abundantes, pero no siempre comprensibles. Gráficos, mapas y narrativas visuales pueden convertir series temporales complejas en evidencia accesible para públicos diversos. La clave está en elegir formas visuales honestas y legibles.\n\nUna mala visualización puede exagerar, ocultar incertidumbre o confundir. Por eso, los equipos editoriales deben trabajar junto a especialistas y documentar las fuentes. La visualización no es decoración: es parte del argumento.\n\nCuando se hace bien, permite pasar de la abstracción a la acción. Ver cómo cambia una temperatura media, una precipitación o un nivel del mar en el tiempo hace que el problema climático sea tangible y cercano.",
+      "imagen": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-11-08",
+      "tiempoLectura": 7,
+      "autorId": "a4",
+      "categoriaId": "c3",
+      "etiquetas": [
+        "t8",
+        "t12",
+        "t6"
+      ],
+      "serieId": "",
+      "estado": "publicado",
+      "relacionados": [
+        "art-5",
+        "art-13",
+        "art-19"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-10",
+      "slug": "interfaces-que-invitan-a-leer",
+      "titulo": "Interfaces que invitan a leer: principios de UX editorial",
+      "extracto": "La experiencia de usuario en un portal editorial debe servir al contenido, no competir con él.",
+      "contenido": "Un portal editorial exitoso no solo publica buenos textos: crea condiciones para que sean leídos. La arquitectura de información, la navegación, el contraste y el ritmo visual influyen en la permanencia y la comprensión.\n\nLos principios de UX editorial priorizan la legibilidad, la orientación y la confianza. El lector debe saber dónde está, qué puede explorar y cómo volver. Elementos como índices, tiempos de lectura, etiquetas y relacionados no son accesorios; son herramientas de descubrimiento.\n\nDiseñar una buena interfaz editorial también implica reducir fricción. Menos distracciones, jerarquías claras y patrones consistentes permiten que el contenido ocupe el centro. La mejor interfaz es la que acompaña sin imponer.",
+      "imagen": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-09-18",
+      "tiempoLectura": 5,
+      "autorId": "a5",
+      "categoriaId": "c4",
+      "etiquetas": [
+        "t6",
+        "t2",
+        "t9"
+      ],
+      "serieId": "s1",
+      "estado": "publicado",
+      "relacionados": [
+        "art-4",
+        "art-6",
+        "art-12",
+        "art-17",
+        "art-18"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-11",
+      "slug": "alfabetizacion-digital-en-aulas",
+      "titulo": "Alfabetización digital en las aulas: más allá de usar herramientas",
+      "extracto": "Enseñar tecnología implica desarrollar criterio, seguridad y capacidad de análisis en entornos digitales.",
+      "contenido": "La alfabetización digital no se limita a saber usar aplicaciones o dispositivos. Incluye comprender cómo circula la información, cómo se protegen los datos personales y cómo evaluar la confiabilidad de una fuente.\n\nEn el aula, esto exige actualizar contenidos y metodologías. Docentes y estudiantes necesitan marcos para analizar algoritmos, identificar desinformación y participar de forma responsable en plataformas digitales. La tecnología debe ser objeto de reflexión, no solo un medio.\n\nLas instituciones educativas que abordan la alfabetización digital de forma crítica preparan mejor a sus estudiantes para la ciudadanía contemporánea. No se trata de prohibir, sino de comprender y decidir con autonomía.",
+      "imagen": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-10-22",
+      "tiempoLectura": 6,
+      "autorId": "a1",
+      "categoriaId": "c5",
+      "etiquetas": [
+        "t10",
+        "t7",
+        "t4"
+      ],
+      "serieId": "",
+      "estado": "publicado",
+      "relacionados": [
+        "art-2",
+        "art-7",
+        "art-13",
+        "art-14",
+        "art-16"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-12",
+      "slug": "el-futuro-de-los-newsletters",
+      "titulo": "El futuro de los newsletters editoriales",
+      "extracto": "Los boletines se consolidan como un canal directo para construir relación con audiencias fieles.",
+      "contenido": "En un ecosistema dominado por algoritmos y redes sociales, los newsletters ofrecen algo valioso: contacto directo. Los medios pueden llegar a sus lectores sin depender completamente de plataformas externas, y los lectores reciben contenido curado en un espacio más íntimo.\n\nEl éxito de un boletín no depende solo de la frecuencia. Requiere voz editorial clara, promesa de valor y respeto por el tiempo de la audiencia. Un buen newsletter no replica la portada del sitio; la interpreta, prioriza y contextualiza.\n\nA futuro, los boletines pueden integrar formatos personalizados, comunidades y beneficios para miembros. Pero su base seguirá siendo la misma: confianza y utilidad constante.",
+      "imagen": "https://images.unsplash.com/photo-1516321165247-4aa89a48be28?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-11-25",
+      "tiempoLectura": 4,
+      "autorId": "a2",
+      "categoriaId": "c1",
+      "etiquetas": [
+        "t4",
+        "t11",
+        "t2"
+      ],
+      "serieId": "",
+      "estado": "programado",
+      "relacionados": [
+        "art-1",
+        "art-10",
+        "art-17"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-13",
+      "slug": "datos-abiertos-para-politicas-publicas",
+      "titulo": "Datos abiertos para políticas públicas más transparentes",
+      "extracto": "Publicar datos en formatos accesibles permite fiscalizar, innovar y diseñar mejores decisiones colectivas.",
+      "contenido": "Los datos abiertos son una herramienta poderosa para la transparencia. Cuando gobiernos e instituciones publican información en formatos reutilizables, habilitan el escrutinio ciudadano, la investigación periodística y el desarrollo de servicios útiles.\n\nSin embargo, abrir datos no basta. Es necesario que estén bien documentados, actualizados y contextualizados. Un conjunto de datos sin metadatos claros puede ser tan inaccesible como uno cerrado. La calidad de la apertura importa tanto como la apertura misma.\n\nEl potencial de los datos abiertos se multiplica cuando se combinan con visualización, periodismo y participación ciudadana. La transparencia se vuelve real cuando los datos se entienden y se usan.",
+      "imagen": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-11-01",
+      "tiempoLectura": 7,
+      "autorId": "a4",
+      "categoriaId": "c5",
+      "etiquetas": [
+        "t8",
+        "t3",
+        "t10"
+      ],
+      "serieId": "s3",
+      "estado": "publicado",
+      "relacionados": [
+        "art-5",
+        "art-9",
+        "art-11",
+        "art-19"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-14",
+      "slug": "modelos-de-lenguaje-y-educacion",
+      "titulo": "Modelos de lenguaje en educación: oportunidades y precauciones",
+      "extracto": "El uso educativo de IA generativa exige diseño pedagógico, transparencia y evaluación crítica.",
+      "contenido": "Los modelos de lenguaje pueden apoyar la educación al explicar conceptos, generar ejercicios o proporcionar retroalimentación inicial. Para estudiantes y docentes, representan una oportunidad de personalizar el aprendizaje y explorar ideas desde nuevos ángulos.\n\nPero su uso responsable requiere precauciones. Los modelos pueden cometer errores, inventar información o reproducir sesgos. Por eso, la educación con IA debe incluir verificación, citas, pensamiento crítico y normas claras de uso.\n\nLa pregunta no es si estas herramientas van a estar presentes, sino cómo integrarlas sin perder el aprendizaje profundo. La tecnología puede asistir, pero el proceso educativo sigue dependiendo de la curiosidad, el diálogo y el criterio humano.",
+      "imagen": "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-11-14",
+      "tiempoLectura": 6,
+      "autorId": "a1",
+      "categoriaId": "c5",
+      "etiquetas": [
+        "t1",
+        "t10",
+        "t4"
+      ],
+      "serieId": "s2",
+      "estado": "publicado",
+      "relacionados": [
+        "art-1",
+        "art-11",
+        "art-20"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-15",
+      "slug": "curaduria-digital-en-museos",
+      "titulo": "Curaduría digital en museos: nuevas formas de exhibir",
+      "extracto": "Los museos están explorando exposiciones online que amplían el acceso sin reemplazar la experiencia presencial.",
+      "contenido": "La curaduría digital permite a los museos llegar a audiencias que quizás nunca visiten la sala física. Recorridos virtuales, colecciones en línea y piezas interactivas amplían el alcance de las exposiciones y abren nuevas formas de interpretación.\n\nEl desafío es evitar que la versión digital sea solo un catálogo. Una buena curaduría online cuenta una historia, propone recorridos y utiliza recursos multimedia con intención. También debe considerar accesibilidad, carga rápida y navegación clara.\n\nLo digital no sustituye lo presencial, pero lo complementa. Un museo que integra ambas dimensiones puede fortalecer su relación con el público y hacer más viva su colección.",
+      "imagen": "https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-09-25",
+      "tiempoLectura": 5,
+      "autorId": "a3",
+      "categoriaId": "c2",
+      "etiquetas": [
+        "t5",
+        "t2",
+        "t6"
+      ],
+      "serieId": "",
+      "estado": "publicado",
+      "relacionados": [
+        "art-3",
+        "art-8",
+        "art-18"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-16",
+      "slug": "comunidades-lectoras-en-plataformas",
+      "titulo": "Comunidades lectoras en plataformas digitales",
+      "extracto": "Los clubes de lectura y foros online están redefiniendo cómo se comparte y discute la literatura.",
+      "contenido": "Las comunidades lectoras digitales han creado espacios donde la lectura deja de ser una actividad solitaria. En redes, foros y plataformas especializadas, los lectores recomiendan libros, comparten interpretaciones y organizan encuentros.\n\nEstas dinámicas pueden democratizar la crítica literaria, pero también dependen de las reglas de cada plataforma. La visibilidad de ciertos títulos, la moderación de conversaciones y el diseño de interacción influyen en el tipo de comunidad que se forma.\n\nPara los medios editoriales, observar estas comunidades es una oportunidad. Allí emergen tendencias, sensibilidades y nuevas formas de hablar sobre libros. Escuchar a los lectores es también una forma de hacer periodismo cultural.",
+      "imagen": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-10-10",
+      "tiempoLectura": 6,
+      "autorId": "a3",
+      "categoriaId": "c2",
+      "etiquetas": [
+        "t11",
+        "t2",
+        "t4"
+      ],
+      "serieId": "s1",
+      "estado": "publicado",
+      "relacionados": [
+        "art-8",
+        "art-11",
+        "art-17"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-17",
+      "slug": "narrativas-interactivas-y-periodismo",
+      "titulo": "Narrativas interactivas y periodismo: cuándo usarlas",
+      "extracto": "La interactividad puede aportar profundidad, pero debe estar al servicio de la historia y del lector.",
+      "contenido": "El periodismo interactivo ha madurado. Ya no se trata de añadir efectos por novedad, sino de decidir con precisión cuándo una interacción mejora la comprensión. Un mapa explorable, una línea de tiempo o un simulador pueden hacer visible lo que el texto solo describe.\n\nLa clave es la intención narrativa. Cada elemento interactivo debe responder a una necesidad informativa y funcionar en distintos dispositivos. También es fundamental mantener la accesibilidad: no todos los lectores navegan, ven o interactúan de la misma manera.\n\nLas mejores piezas interactivas combinan rigor periodístico y diseño sobrio. La tecnología aporta posibilidades, pero la historia sigue siendo el centro.",
+      "imagen": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-10-05",
+      "tiempoLectura": 7,
+      "autorId": "a1",
+      "categoriaId": "c4",
+      "etiquetas": [
+        "t6",
+        "t4",
+        "t2"
+      ],
+      "serieId": "s1",
+      "estado": "revision",
+      "relacionados": [
+        "art-6",
+        "art-10",
+        "art-12",
+        "art-16"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-18",
+      "slug": "microtipografia-en-interfaces-editoriales",
+      "titulo": "Microtipografía en interfaces editoriales: los detalles que importan",
+      "extracto": "Espaciado, jerarquía y consistencia tipográfica influyen en la credibilidad de un medio digital.",
+      "contenido": "La microtipografía se ocupa de detalles pequeños: espaciado entre letras, longitud de línea, estilo de enlaces, jerarquía de subtítulos y tratamiento de citas. Estos elementos, aunque discretos, afectan la experiencia de lectura y la percepción de calidad.\n\nEn un portal editorial, la consistencia tipográfica construye confianza. Cuando los estilos son coherentes, el lector se orienta mejor y el contenido gana claridad. Por el contrario, una tipografía descuidada puede hacer que incluso un buen texto pierda fuerza.\n\nCuidar estos detalles no es un lujo. Es parte del trabajo editorial en el entorno digital, donde la forma y el contenido se encuentran en la misma pantalla.",
+      "imagen": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-09-12",
+      "tiempoLectura": 4,
+      "autorId": "a5",
+      "categoriaId": "c4",
+      "etiquetas": [
+        "t9",
+        "t6",
+        "t2"
+      ],
+      "serieId": "",
+      "estado": "borrador",
+      "relacionados": [
+        "art-4",
+        "art-10",
+        "art-15"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-19",
+      "slug": "repositorios-abiertos-y-colaboracion",
+      "titulo": "Repositorios abiertos y colaboración entre instituciones",
+      "extracto": "Compartir infraestructura y estándares permite que el conocimiento circule con menos fricciones.",
+      "contenido": "Los repositorios abiertos facilitan que universidades, bibliotecas y centros culturales compartan publicaciones, datos y materiales digitales. La colaboración entre instituciones reduce duplicaciones y mejora la preservación a largo plazo.\n\nPara que estos repositorios funcionen, hacen falta estándares comunes: metadatos, licencias, identificadores persistentes y políticas claras de acceso. La interoperabilidad técnica es tan importante como la voluntad institucional.\n\nCuando la infraestructura es abierta, el conocimiento viaja mejor. Los beneficios no son solo para investigadores: también alcanzan a periodistas, docentes, estudiantes y públicos curiosos que buscan fuentes confiables.",
+      "imagen": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-10-20",
+      "tiempoLectura": 6,
+      "autorId": "a4",
+      "categoriaId": "c3",
+      "etiquetas": [
+        "t3",
+        "t5",
+        "t8"
+      ],
+      "serieId": "s3",
+      "estado": "publicado",
+      "relacionados": [
+        "art-3",
+        "art-5",
+        "art-9",
+        "art-13"
+      ],
+      "destacado": false
+    },
+    {
+      "id": "art-20",
+      "slug": "desinformacion-y-resiliencia-mediatica",
+      "titulo": "Desinformación y resiliencia mediática en la era de la IA",
+      "extracto": "Frente a la desinformación amplificada por IA, los medios necesitan estrategias técnicas y editoriales.",
+      "contenido": "La desinformación no es un fenómeno nuevo, pero la IA generativa ha reducido el costo de producir contenido falso convincente. Imágenes, audios y textos sintéticos pueden circular rápidamente y confundir a audiencias poco preparadas.\n\nLa resiliencia mediática implica varias capas: verificación, alfabetización digital, transparencia sobre fuentes y colaboración entre medios. También requiere herramientas tecnológicas para detectar manipulaciones, aunque ninguna solución técnica sea definitiva.\n\nEl papel de los portales editoriales es doble: informar con rigor y ayudar a los lectores a desarrollar criterio. En un entorno saturado, la confianza se construye con método, claridad y consistencia.",
+      "imagen": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80",
+      "fecha": "2026-11-22",
+      "tiempoLectura": 8,
+      "autorId": "a2",
+      "categoriaId": "c5",
+      "etiquetas": [
+        "t1",
+        "t4",
+        "t10"
+      ],
+      "serieId": "s2",
+      "estado": "publicado",
+      "relacionados": [
+        "art-2",
+        "art-7",
+        "art-14"
+      ],
+      "destacado": true
+    }
+  ]
+}

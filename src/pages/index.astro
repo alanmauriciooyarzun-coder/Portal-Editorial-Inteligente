@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { articulos, categorias, autores, series, formatDate, getAutor, getCategoria } from '../lib/catalogo';
+
+const publicados = articulos.filter((a) => a.estado === 'publicado').sort((a,b) => b.fecha.localeCompare(a.fecha));
+const destacado = articulos.find((a) => a.destacado && a.estado === 'publicado') || publicados[0];
+const recientes = publicados.filter((a) => a.id !== destacado.id).slice(0, 6);
+---
+<BaseLayout title="Inicio" description="Explora un catálogo editorial inteligente con artículos, autores, categorías, etiquetas y series.">
+  <section class="bg-gradient-to-b from-amber-50/70 to-paper border-b border-line">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-center">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">Portal editorial inteligente</p>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight text-ink max-w-4xl">
+          Explora contenidos conectados por ideas, autores y colecciones.
+        </h1>
+        <p class="mt-5 text-lg text-muted max-w-2xl leading-relaxed">
+          Un catálogo de contenidos digitales donde cada artículo se relaciona con personas, temas y series para facilitar el descubrimiento.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/articulos" class="inline-flex items-center px-5 py-3 rounded-lg bg-ink text-white font-medium hover:bg-black transition">Explorar catálogo</a>
+          <a href="/categorias" class="inline-flex items-center px-5 py-3 rounded-lg border border-line bg-white font-medium hover:border-ink transition">Ver categorías</a>
+        </div>
+        <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+          <div class="bg-white/80 border border-line rounded-xl p-4"><p class="font-serif text-2xl text-ink">{articulos.length}</p><p class="text-muted">Artículos</p></div>
+          <div class="bg-white/80 border border-line rounded-xl p-4"><p class="font-serif text-2xl text-ink">{autores.length}</p><p class="text-muted">Autores</p></div>
+          <div class="bg-white/80 border border-line rounded-xl p-4"><p class="font-serif text-2xl text-ink">{categorias.length}</p><p class="text-muted">Categorías</p></div>
+          <div class="bg-white/80 border border-line rounded-xl p-4"><p class="font-serif text-2xl text-ink">{series.length}</p><p class="text-muted">Series</p></div>
+        </div>
+      </div>
+
+      {destacado && (
+        <a href={`/articulos/${destacado.slug}`} class="group block bg-white rounded-2xl border border-line overflow-hidden shadow-sm hover:shadow-xl transition">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+            <img src={destacado.imagen} alt={destacado.titulo} class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" loading="eager" />
+          </div>
+          <div class="p-6">
+            <p class="text-xs uppercase tracking-wider font-semibold text-accent mb-2">Artículo destacado</p>
+            <h2 class="font-serif text-2xl leading-snug group-hover:text-accent transition">{destacado.titulo}</h2>
+            <p class="mt-3 text-muted text-sm leading-relaxed">{destacado.extracto}</p>
+            <div class="mt-4 text-xs text-muted flex gap-2 flex-wrap">
+              <span>{getAutor(destacado.autorId)?.nombre}</span>
+              <span>·</span>
+              <span>{getCategoria(destacado.categoriaId)?.nombre}</span>
+              <span>·</span>
+              <span>{formatDate(destacado.fecha)}</span>
+            </div>
+          </div>
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-2">Recientes</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink">Últimas publicaciones</h2>
+      </div>
+      <a href="/articulos" class="text-sm font-semibold text-accent hover:underline shrink-0">Ver todos →</a>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {recientes.map((articulo) => <ArticleCard articulo={articulo} />)}
+    </div>
+  </section>
+
+  <section class="bg-white border-y border-line">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 grid gap-10 lg:grid-cols-2">
+      <div>
+        <div class="flex items-end justify-between gap-4 mb-6">
+          <h2 class="font-serif text-3xl text-ink">Categorías</h2>
+          <a href="/categorias" class="text-sm font-semibold text-accent hover:underline">Todas →</a>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          {categorias.map((cat) => {
+            const count = articulos.filter((a) => a.categoriaId === cat.id).length;
+            return (
+              <a href={`/categorias/${cat.slug}`} class="p-5 rounded-xl border border-line hover:shadow-md transition bg-paper group">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="w-2.5 h-2.5 rounded-full" style={`background:${cat.color}`}></span>
+                  <h3 class="font-semibold group-hover:text-accent transition">{cat.nombre}</h3>
+                </div>
+                <p class="text-sm text-muted leading-relaxed">{cat.descripcion}</p>
+                <p class="text-xs text-muted mt-3">{count} artículos</p>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+      <div>
+        <div class="flex items-end justify-between gap-4 mb-6">
+          <h2 class="font-serif text-3xl text-ink">Series editoriales</h2>
+          <a href="/series" class="text-sm font-semibold text-accent hover:underline">Todas →</a>
+        </div>
+        <div class="space-y-4">
+          {series.map((serie) => {
+            const count = articulos.filter((a) => a.serieId === serie.id).length;
+            return (
+              <a href={`/series/${serie.slug}`} class="flex gap-4 p-4 rounded-xl border border-line hover:shadow-md transition bg-paper group">
+                <img src={serie.imagen} alt={serie.nombre} class="w-28 h-20 object-cover rounded-lg bg-gray-100 shrink-0" loading="lazy" />
+                <div>
+                  <h3 class="font-semibold group-hover:text-accent transition">{serie.nombre}</h3>
+                  <p class="text-sm text-muted leading-relaxed line-clamp-2 mt-1">{serie.descripcion}</p>
+                  <p class="text-xs text-muted mt-2">{count} artículos</p>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

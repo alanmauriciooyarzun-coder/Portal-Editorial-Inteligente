@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { series, getArticulosBySerie } from '../../lib/catalogo';
+
+export function getStaticPaths() {
+  return series.map((serie) => ({ params: { slug: serie.slug }, props: { serie } }));
+}
+
+const { serie } = Astro.props;
+const arts = getArticulosBySerie(serie.id).sort((a,b) => a.fecha.localeCompare(b.fecha));
+---
+<BaseLayout title={serie.nombre} description={serie.descripcion}>
+  <section class="border-b border-line bg-gradient-to-b from-amber-50/50 to-paper">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 grid gap-8 lg:grid-cols-[1fr_420px] items-center">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-2">Serie editorial</p>
+        <h1 class="font-serif text-4xl sm:text-5xl text-ink">{serie.nombre}</h1>
+        <p class="mt-4 text-lg text-muted leading-relaxed max-w-3xl">{serie.descripcion}</p>
+        <p class="mt-4 text-sm text-muted">{arts.length} artículo{arts.length === 1 ? '' : 's'} en esta serie</p>
+      </div>
+      <img src={serie.imagen} alt={serie.nombre} class="w-full rounded-2xl aspect-[16/10] object-cover bg-gray-100 shadow-sm" loading="eager" />
+    </div>
+  </section>
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {arts.map((articulo, i) => (
+        <div class="relative">
+          <span class="absolute -top-2 -left-2 z-10 w-8 h-8 rounded-full bg-ink text-white text-sm font-semibold flex items-center justify-center shadow">{i + 1}</span>
+          <ArticleCard articulo={articulo} />
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

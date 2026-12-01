@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { etiquetas, getArticulosByEtiqueta } from '../../lib/catalogo';
+
+export function getStaticPaths() {
+  return etiquetas.map((etiqueta) => ({ params: { slug: etiqueta.slug }, props: { etiqueta } }));
+}
+
+const { etiqueta } = Astro.props;
+const arts = getArticulosByEtiqueta(etiqueta.id).sort((a,b) => b.fecha.localeCompare(a.fecha));
+---
+<BaseLayout title={`#${etiqueta.nombre}`} description={`Artículos etiquetados con ${etiqueta.nombre}.`}>
+  <section class="border-b border-line bg-gradient-to-b from-amber-50/50 to-paper">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-2">Etiqueta</p>
+      <h1 class="font-serif text-4xl sm:text-5xl text-ink">#{etiqueta.nombre}</h1>
+      <p class="mt-3 text-muted">{arts.length} artículo{arts.length === 1 ? '' : 's'} relacionado{arts.length === 1 ? '' : 's'}</p>
+    </div>
+  </section>
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {arts.map((articulo) => <ArticleCard articulo={articulo} />)}
+    </div>
+  </section>
+</BaseLayout>

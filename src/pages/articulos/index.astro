@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { articulos, autores, categorias, etiquetas, series, estados } from '../../lib/catalogo';
+
+const sorted = [...articulos].sort((a, b) => b.fecha.localeCompare(a.fecha));
+---
+<BaseLayout title="Artículos" description="Explora el catálogo completo de artículos con filtros por categoría, autor, etiqueta, serie y estado.">
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+    <SectionHeading
+      eyebrow="Catálogo"
+      title="Todos los artículos"
+      description="Filtra y explora el contenido por autor, categoría, etiqueta, serie o estado de publicación."
+    />
+
+    <div class="grid gap-8 lg:grid-cols-[280px_1fr] lg:items-start">
+      <aside class="bg-white border border-line rounded-2xl p-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-semibold text-ink">Filtros</h2>
+          <button id="clear-filters" type="button" class="text-xs text-accent hover:underline">Limpiar</button>
+        </div>
+        <div class="space-y-4">
+          <label class="block">
+            <span class="text-sm font-medium text-gray-700">Búsqueda</span>
+            <input id="q" type="search" placeholder="Título o contenido..." class="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent/30" />
+          </label>
+          <label class="block">
+            <span class="text-sm font-medium text-gray-700">Categoría</span>
+            <select id="f-categoria" class="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm bg-white">
+              <option value="">Todas</option>
+              {categorias.map((c) => <option value={c.id}>{c.nombre}</option>)}
+            </select>
+          </label>
+          <label class="block">
+            <span class="text-sm font-medium text-gray-700">Autor</span>
+            <select id="f-autor" class="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm bg-white">
+              <option value="">Todos</option>
+              {autores.map((a) => <option value={a.id}>{a.nombre}</option>)}
+            </select>
+          </label>
+          <label class="block">
+            <span class="text-sm font-medium text-gray-700">Etiqueta</span>
+            <select id="f-etiqueta" class="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm bg-white">
+              <option value="">Todas</option>
+              {etiquetas.map((e) => <option value={e.id}>{e.nombre}</option>)}
+            </select>
+          </label>
+          <label class="block">
+            <span class="text-sm font-medium text-gray-700">Serie</span>
+            <select id="f-serie" class="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm bg-white">
+              <option value="">Todas</option>
+              {series.map((s) => <option value={s.id}>{s.nombre}</option>)}
+              <option value="__none__">Sin serie</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="text-sm font-medium text-gray-700">Estado</span>
+            <select id="f-estado" class="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm bg-white">
+              <option value="">Todos</option>
+              {estados.map((e) => <option value={e.id}>{e.nombre}</option>)}
+            </select>
+          </label>
+          <label class="block">
+            <span class="text-sm font-medium text-gray-700">Orden</span>
+            <select id="f-orden" class="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm bg-white">
+              <option value="fecha-desc">Más recientes</option>
+              <option value="fecha-asc">Más antiguos</option>
+              <option value="titulo-asc">Título A-Z</option>
+              <option value="lectura-asc">Menor tiempo de lectura</option>
+            </select>
+          </label>
+        </div>
+      </aside>
+
+      <div>
+        <p id="results-count" class="text-sm text-muted mb-4" aria-live="polite"></p>
+        <div id="articles-grid" class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          {sorted.map((articulo) => (
+            <div
+              class="article-item"
+              data-titulo={articulo.titulo.toLowerCase()}
+              data-extracto={articulo.extracto.toLowerCase()}
+              data-autor={articulo.autorId}
+              data-categoria={articulo.categoriaId}
+              data-etiquetas={articulo.etiquetas.join(',')}
+              data-serie={articulo.serieId || '__none__'}
+              data-estado={articulo.estado}
+              data-fecha={articulo.fecha}
+              data-lectura={articulo.tiempoLectura}
+            >
+              <ArticleCard articulo={articulo} />
+            </div>
+          ))}
+        </div>
+        <p id="no-results" class="hidden text-muted py-12 text-center border border-dashed border-line rounded-xl bg-white">No hay artículos que coincidan con los filtros seleccionados.</p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const q = $('q'), cat = $('f-categoria'), aut = $('f-autor'), eti = $('f-etiqueta'), ser = $('f-serie'), est = $('f-estado'), ord = $('f-orden');
+      const grid = $('articles-grid');
+      const items = Array.from(grid.querySelectorAll('.article-item'));
+      const count = $('results-count');
+      const empty = $('no-results');
+      const controls = [q, cat, aut, eti, ser, est, ord];
+
+      function apply() {
+        const query = q.value.trim().toLowerCase();
+        const filtered = items.filter((el) => {
+          if (query && !el.dataset.titulo.includes(query) && !el.dataset.extracto.includes(query)) return false;
+          if (cat.value && el.dataset.categoria !== cat.value) return false;
+          if (aut.value && el.dataset.autor !== aut.value) return false;
+          if (eti.value && !el.dataset.etiquetas.split(',').includes(eti.value)) return false;
+          if (ser.value && el.dataset.serie !== ser.value) return false;
+          if (est.value && el.dataset.estado !== est.value) return false;
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          switch (ord.value) {
+            case 'fecha-asc': return a.dataset.fecha.localeCompare(b.dataset.fecha);
+            case 'titulo-asc': return a.dataset.titulo.localeCompare(b.dataset.titulo, 'es');
+            case 'lectura-asc': return Number(a.dataset.lectura) - Number(b.dataset.lectura);
+            default: return b.dataset.fecha.localeCompare(a.dataset.fecha);
+          }
+        });
+
+        items.forEach((el) => el.style.display = 'none');
+        filtered.forEach((el) => { el.style.display = ''; grid.appendChild(el); });
+        count.textContent = `${filtered.length} artículo${filtered.length === 1 ? '' : 's'} encontrado${filtered.length === 1 ? '' : 's'}`;
+        empty.classList.toggle('hidden', filtered.length !== 0);
+      }
+
+      controls.forEach((c) => c.addEventListener('input', apply));
+      controls.forEach((c) => c.addEventListener('change', apply));
+      $('clear-filters').addEventListener('click', () => {
+        controls.forEach((c) => { if (c.tagName === 'SELECT') c.selectedIndex = 0; else c.value = ''; });
+        apply();
+      });
+
+      const params = new URLSearchParams(location.search);
+      const map = { q, categoria: cat, autor: aut, etiqueta: eti, serie: ser, estado: est };
+      for (const [k, el] of Object.entries(map)) { if (params.get(k)) el.value = params.get(k); }
+      apply();
+    })();
+  </script>
+</BaseLayout>

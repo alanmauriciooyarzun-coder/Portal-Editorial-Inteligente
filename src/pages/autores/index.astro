@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { autores, getArticulosByAutor, getCategoria } from '../../lib/catalogo';
+---
+<BaseLayout title="Autores" description="Conoce a los autores del portal y explora sus publicaciones.">
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+    <SectionHeading eyebrow="Equipo editorial" title="Autores" description="Las voces detrás del catálogo. Explora sus perfiles y los contenidos que han publicado." />
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {autores.map((autor) => {
+        const arts = getArticulosByAutor(autor.id);
+        const cats = [...new Set(arts.map((a) => getCategoria(a.categoriaId)?.nombre).filter(Boolean))];
+        return (
+          <a href={`/autores/${autor.slug}`} class="bg-white border border-line rounded-2xl p-6 hover:shadow-lg transition group flex flex-col">
+            <div class="flex items-center gap-4 mb-4">
+              <img src={autor.avatar} alt={autor.nombre} class="w-16 h-16 rounded-full object-cover bg-gray-100" loading="lazy" />
+              <div>
+                <h2 class="font-serif text-xl group-hover:text-accent transition">{autor.nombre}</h2>
+                <p class="text-sm text-muted">{autor.rol}</p>
+              </div>
+            </div>
+            <p class="text-sm text-muted leading-relaxed mb-4 flex-1">{autor.bio}</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              {cats.map((c) => <span class="text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-700">{c}</span>)}
+            </div>
+            <p class="text-sm font-medium text-accent">{arts.length} artículo{arts.length === 1 ? '' : 's'} →</p>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

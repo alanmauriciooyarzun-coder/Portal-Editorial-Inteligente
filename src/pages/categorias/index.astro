@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { categorias, getArticulosByCategoria } from '../../lib/catalogo';
+---
+<BaseLayout title="Categorías" description="Explora las categorías temáticas del catálogo editorial.">
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+    <SectionHeading eyebrow="Temas" title="Categorías" description="Áreas temáticas que organizan el catálogo y conectan contenidos relacionados." />
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {categorias.map((cat) => {
+        const arts = getArticulosByCategoria(cat.id);
+        return (
+          <a href={`/categorias/${cat.slug}`} class="bg-white border border-line rounded-2xl p-6 hover:shadow-lg transition group">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-3 h-3 rounded-full" style={`background:${cat.color}`}></span>
+              <h2 class="font-serif text-2xl group-hover:text-accent transition">{cat.nombre}</h2>
+            </div>
+            <p class="text-muted leading-relaxed mb-4">{cat.descripcion}</p>
+            <p class="text-sm font-medium" style={`color:${cat.color}`}>{arts.length} artículo{arts.length === 1 ? '' : 's'} →</p>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
